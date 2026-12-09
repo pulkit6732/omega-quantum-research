@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How OMEGA works end to end | OMEGA</title>
+  <meta name="description" content="The four layers, how they connect, and the hardware results behind them.">
+  <meta name="theme-color" content="#0B0B0D">
+  <meta property="og:title" content="How OMEGA works end to end">
+  <meta property="og:description" content="The four layers, how they connect, and the hardware results behind them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/assets/img/omega-icon-64.png">
+  <link rel="stylesheet" href="/assets/stealth.css">
+</head>
+<body class="page-notes">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar visible" id="site-bar">
+    <nav class="wrap bar-inner" aria-label="Main">
+      <a class="bar-brand" href="/" aria-label="OMEGA home">
+        <img class="bar-mark" src="/assets/img/omega-icon-64.png" alt="" width="28" height="28">
+        <span>OMEGA</span>
+      </a>
+      <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-links">Menu</button>
+      <div class="bar-links" id="bar-links">
+        <a href="/#stack">Platform</a>
+        <a href="/#proof">Proof</a>
+        <a href="/#standing">Roadmap</a>
+        <a href="/notes" aria-current="page">Notes</a>
+        <a href="/tesseract.html">Tesseract Lab</a>
+        <a class="bar-cta" href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20Brief">Request Brief</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="post">
+      <a class="post-back" href="/notes">← All notes</a>
+      <header class="post-head">
+        <span class="eyebrow">THE STACK</span>
+        <h1>How OMEGA works end to end</h1>
+        <p class="post-dek">The four layers, how they connect, and the hardware results behind them.</p>
+        <div class="post-byline"><span>Pulkit Kr Srivastava</span><span>·</span><span>9 December 2026</span><span>·</span><span>6 min read</span></div>
+      </header>
+      <div class="post-body">
+<p>For a long time my work looked like a pile of separate folders. A hardware experiment here, a simulation checker there, a cryptography project somewhere else. When I finally laid them side by side, I saw they were all answering the same question:</p>
+
+<blockquote>Can you trust a result from a quantum computer or a physics simulation without just taking someone's word for it?</blockquote>
+
+<p>That question splits into four layers. Here they are, from the ground up.</p>
+
+<h2>1. Is the hardware telling the truth?</h2>
+<p>We run experiments on <strong>ibm_kingston</strong>, a 156-qubit IBM Heron chip, through IBM's cloud service.</p>
+<p>Two rules for every run. First, every result is split 50/50: we tune on one half and score on the other half, which we never touch while tuning. Second, every output is hashed, so a receipt shows nobody edited the numbers afterwards.</p>
+<p>What came out of it:</p>
+<ul>
+  <li><strong>Errors shrink faster as the code gets bigger.</strong> The number that matters in error correction is how fast errors drop each time you make the code larger. On a 21-qubit chain with echo pulses switched on, our decoder raised that factor from 1.64 (standard decoder, same data) to 1.97. Without the echo pulses the two decoders come out about even, so the gain comes from using both together. At distance 5, echo pulses plus our decoder cut the logical error per round by about 93% compared with the plain setup.</li>
+  <li><strong>Twirling doubled the measured error rate.</strong> When we turned on Pauli twirling, a standard noise-reduction option, the error rate we measured rose from about 6% to 13%. The job completed normally, so without a separate check this would look like a fault in the chip.</li>
+  <li><strong>The 2D layout does not work yet.</strong> On the chip's 2D layout, the same suppression factor came out between 0.72 and 0.98, which is below 1, so errors are not yet shrinking as the code grows. We report this alongside the 1D result.</li>
+</ul>
+
+<div class="num-row">
+  <div class="num"><b>156</b>qubits on the IBM chip we run on</div>
+  <div class="num"><b>1.64 → 1.97</b>error suppression factor, 21-qubit chain, echo on</div>
+  <div class="num"><b>50/50</b>held-out split on every run</div>
+</div>
+
+<h2>2. Is the simulation right?</h2>
+<p>A lot of science and chip design runs on simulations of open quantum systems, meaning quantum systems that leak energy into their surroundings. These simulations have to decide when they have done enough work. The usual rule is simple: stop when the answer stops changing.</p>
+<p>The trouble is that this rule can be fooled. In our blind tests, it stopped too early in about <strong>1 in 5 cases (21%)</strong>, and the answers looked normal. We built a check that says when it is actually safe to stop. It caught every one of those early stops, with an 8% false-alarm rate.</p>
+<p>To make sure our checks were not just tuned to one company's hardware, we also went through <strong>all 4,641 experiments</strong> in Google's public 72-qubit dataset. Most of the extra crosstalk came from specific pairs of qubits, and that pattern repeated on a second chip. The full audit report and checksums are available on request, and go into a public archive after the final cluster check.</p>
+
+<h2>3. Can someone else check it?</h2>
+<p>A result is more useful when the buyer can check it without relying on us. Our receipt engine gives every run a digital signature that a customer, reviewer or regulator can check offline, without our servers and without relying on the hardware vendor. It is covered by hundreds of automated tests.</p>
+
+<h2>4. What do we build on top?</h2>
+<p>This part is research. It is not a product yet.</p>
+<p><strong>Years 1 to 3:</strong> make each useful qubit cheaper. That means building blocks richer than plain qubits (for example, units with four levels instead of two), protection against slow, steady errors that pile up, and comparing designs fairly on the same resources.</p>
+<p><strong>Years 3 to 5:</strong> use that trusted, cheaper compute layer to simulate things classical supercomputers struggle with: how semiconductor materials behave atom by atom, and how complex biological and drug molecules move. Some of the ideas come from how molecules and living systems handle noise. That is still a hypothesis we need to test.</p>
+
+<h2>Why this order matters</h2>
+<p>You can't simulate a new chip material on a quantum computer if you can't trust what the quantum computer says. And you can't sell a result to a serious buyer if they can't check it themselves. So the order is: trust the hardware, trust the simulation, make it checkable, then build on it.</p>
+      </div>
+      <nav class="post-next" aria-label="More notes">
+        <a class="note-card" href="/notes/where-we-stand">
+          <span class="note-meta">Status · 5 min read</span>
+          <h3>Where OMEGA stands, December 2026</h3>
+          <p>What we have shown on real chips, what the market is funding, and what we are building next.</p>
+          <span class="read">Read <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+    </article>
+  </main>
+  <footer class="site">
+    <div class="wrap footer-row">
+      <p class="footer-brand">OMEGA · Hyderabad, India · <a href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA">pulkitsrivastavae@gmail.com</a></p>
+      <p class="footer-brand"><a href="/notes">All notes</a></p>
+    </div>
+  </footer>
+  <script src="/assets/omega-config.js"></script>
+  <script src="/assets/omega.js"></script>
+</body>
+</html>

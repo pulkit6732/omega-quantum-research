@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OMEGA | 4D Tesseract Lab</title>
+  <meta name="description" content="Explore OMEGA's 4D Tesseract simulation: switch between Quantum Memory, Navier-Stokes, and Compute Energy Wall to see where standard math silently breaks.">
+  <meta name="theme-color" content="#070709">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/omega-icon-64.png">
+  <link rel="stylesheet" href="assets/tesseract.css">
+</head>
+<body>
+  <canvas id="tesseract-canvas" aria-label="Interactive 4D Tesseract Lattice"></canvas>
+
+  <a class="back-pill" href="/">← OMEGA</a>
+
+  <header class="top-status" aria-label="Live verification status">
+    <span class="fps-wrap"><span id="t-fps">60 FPS</span></span>
+    <span class="sep sep-fps" aria-hidden="true">·</span>
+    <span id="t-verdict" class="verdict-pill drift"><span class="vdot" aria-hidden="true"></span><span id="t-verdict-text">DRIFT DETECTED</span></span>
+    <button type="button" id="btn-lab-top" class="lab-toggle-btn" aria-expanded="false" aria-controls="lab-drawer">Lab &amp; Equations</button>
+  </header>
+
+  <div id="tess-intro" class="tess-intro">
+    <div class="intro-inner">
+      <h1 class="intro-wordmark">OMEGA</h1>
+      <p class="intro-line">Three small models that show where standard solvers quietly go wrong.</p>
+    </div>
+  </div>
+
+  <!-- Optional Flight Stick (Hidden by default until user enables Flight Controls in Lab Drawer) -->
+  <div id="touch-rig" class="touch-rig" aria-label="Optional flight controls">
+    <div id="touch-stick" class="touch-stick" role="application" aria-label="Virtual 2D corridor joystick">
+      <div id="touch-knob" class="touch-knob"></div>
+    </div>
+    <div class="touch-vert">
+      <button type="button" id="btn-up" aria-label="Ascend">UP</button>
+      <button type="button" id="btn-down" aria-label="Descend">DOWN</button>
+    </div>
+  </div>
+
+  <nav id="tess-dock" class="tess-dock" aria-label="Tesseract simulation controls">
+    <div class="dock-row dock-modes" role="group" aria-label="Frontier equation modes">
+      <button type="button" class="mode-pill" data-eq="0" aria-pressed="true">Quantum Memory</button>
+      <button type="button" class="mode-pill" data-eq="1" aria-pressed="false">Navier-Stokes</button>
+      <button type="button" class="mode-pill" data-eq="2" aria-pressed="false">Energy Wall</button>
+    </div>
+    <div class="dock-row dock-controls">
+      <div class="solver-switch" role="group" aria-label="Solver verification state">
+        <button type="button" class="solver-btn" data-solver="standard" aria-pressed="true">Standard Solver</button>
+        <button type="button" class="solver-btn" data-solver="omega" aria-pressed="false">OMEGA Checked</button>
+      </div>
+      <button type="button" id="btn-open-lab" class="open-lab-btn" aria-expanded="false" aria-controls="lab-drawer">Open Prove / Kill Lab</button>
+    </div>
+  </nav>
+
+  <!-- Expandable Lab & Equations Drawer (Starts CLOSED on launch) -->
+  <aside id="lab-drawer" class="lab-drawer" hidden aria-label="Prove or Kill Verification Lab and Equations">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-title">Quantum Memory: Open Systems</h2>
+        <p id="drawer-engine" class="drawer-sub">RUST WASM VERIFIER · LIVE CERTIFICATE</p>
+      </div>
+      <button type="button" id="btn-lab-close" class="drawer-close" aria-label="Close lab drawer">Close</button>
+    </div>
+
+    <div class="eq-card">
+      <span id="eq-kicker" class="eq-kicker">NON-MARKOVIAN BATH MEMORY</span>
+      <code id="eq-formula" class="eq-formula">dc1/dt = -g b(t), db/dt = g c1(t) - b(t)/tau</code>
+      <p id="eq-desc" class="eq-desc">Standard solvers assume memoryless Markov decay and look smooth even when real vacuum Rabi oscillations revive.</p>
+    </div>
+
+    <!-- Trajectory / Kolmogorov Canvas (Modes 0 & 1) -->
+    <div id="suite-curve">
+      <canvas id="verify-canvas" class="lab-canvas" width="376" height="130" aria-label="Exact solution vs standard approximation plot"></canvas>
+      <div class="lab-stats">
+        <span><b id="stat-1-lbl">CONV DELTA</b><span id="stat-1-val">0.0023</span></span>
+        <span><b id="stat-2-lbl">TRUE DRIFT</b><span id="stat-2-val">0.6947</span></span>
+        <span><b id="stat-3-lbl">SILENT GAP</b><span id="stat-3-val">303.7x</span></span>
+      </div>
+      <div id="curve-verdict" class="lab-verdict killed">KILLED: Silent drift detected</div>
+
+      <div id="ctrls-quantum">
+        <div class="lab-ctrl">
+          <label for="v-g">Coupling g <output id="v-g-out" for="v-g">0.65</output></label>
+          <input id="v-g" type="range" min="0.08" max="1.45" step="0.01" value="0.65">
+        </div>
+        <div class="lab-ctrl">
+          <label for="v-tau">Memory time tau <output id="v-tau-out" for="v-tau">3.50</output></label>
+          <input id="v-tau" type="range" min="0.10" max="5.00" step="0.05" value="3.50">
+        </div>
+        <div class="lab-actions">
+          <button type="button" id="btn-q-weak">Weak (Certified)</button>
+          <button type="button" id="btn-q-hard">Strong (Drift)</button>
+        </div>
+      </div>
+
+      <div id="ctrls-ns" hidden>
+        <div class="lab-ctrl">
+          <label for="ns-re">Reynolds log10(Re) <output id="ns-re-out" for="ns-re">5.20</output></label>
+          <input id="ns-re" type="range" min="2.2" max="6.2" step="0.1" value="5.2">
+        </div>
+        <div class="lab-ctrl">
+          <label for="ns-grid">Grid resolution N <output id="ns-grid-out" for="ns-grid">64</output></label>
+          <input id="ns-grid" type="range" min="24" max="512" step="8" value="64">
+        </div>
+        <div class="lab-actions">
+          <button type="button" id="btn-ns-lam">Laminar (Resolved)</button>
+          <button type="button" id="btn-ns-turb">Turbulent (Blow-Up)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QEC Syndrome & Crosstalk Audit Canvas (Mode 2) -->
+    <div id="suite-qec" hidden>
+      <canvas id="qec-canvas" class="lab-canvas" width="376" height="130" aria-label="d=7 stabilizer syndrome strip and decoder error rates"></canvas>
+      <div class="lab-stats">
+        <span><b>NAIVE LER</b><span id="q-naive-ler">4.70%</span></span>
+        <span><b>CORR LER</b><span id="q-corr-ler">0.55%</span></span>
+        <span><b>DECODER GAP</b><span id="q-gap">8.55x</span></span>
+      </div>
+      <div id="qec-verdict" class="lab-verdict killed">DECODER FLAW: Naive MWPM adds 8.55x fake error</div>
+      <div class="lab-ctrl">
+        <label for="q-ps">Single-qubit noise p <output id="q-ps-out" for="q-ps">0.008</output></label>
+        <input id="q-ps" type="range" min="0.002" max="0.060" step="0.001" value="0.008">
+      </div>
+      <div class="lab-ctrl">
+        <label for="q-pc">Crosstalk burst p_c <output id="q-pc-out" for="q-pc">0.070</output></label>
+        <input id="q-pc" type="range" min="0.000" max="0.140" step="0.002" value="0.070">
+      </div>
+      <div class="lab-actions">
+        <button type="button" id="btn-qec-clean">Hardware Floor</button>
+        <button type="button" id="btn-qec-bug">Crosstalk Bug</button>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" id="btn-flight" class="flight-toggle-btn" aria-pressed="false">Flight Controls: Off</button>
+      <p id="flight-hints" class="flight-hints" hidden>PC: Drag look, wheel glide, WASD fly, Space toggle solver, 1/2/3 equations. Android: 1-finger drag look, pinch glide, or use optional thumbstick.</p>
+    </div>
+  </aside>
+
+  <script src="assets/tesseract.js"></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMEGA | Proof you can check, for quantum and frontier compute</title>
+  <meta name="description" content="OMEGA builds quantum software that reduces noise on live chips and signs every result, working toward AI-run labs for medicine and human longevity. Based in Hyderabad.">
+  <meta name="theme-color" content="#0B0B0D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/omega-icon-64.png">
+  <link rel="stylesheet" href="assets/stealth.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/assets/vendor/three/three.module.js",
+        "three/examples/jsm/": "/assets/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#thesis">Skip to content</a>
+
+  <header class="site-bar" id="site-bar" aria-hidden="true">
+    <nav class="wrap bar-inner" aria-label="Main">
+      <a class="bar-brand" href="#hero" aria-label="OMEGA top">
+        <img class="bar-mark" src="assets/img/omega-icon-64.png" alt="" width="28" height="28">
+        <span>OMEGA</span>
+      </a>
+      <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-links">Menu</button>
+      <div class="bar-links" id="bar-links">
+        <a href="#thesis">Mission</a>
+        <a href="#stack">Platform</a>
+        <a href="#proof">Proof</a>
+        <a href="#standing">Roadmap</a>
+        <a href="/notes">Notes</a>
+        <a href="/tesseract.html">Tesseract Lab</a>
+        <a class="bar-cta" href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20Brief" data-request-trigger data-request-type="Executive Brief" data-request-title="Request a brief" data-request-subject="OMEGA 1-Page Brief" data-request-template="Hi Pulkit, I would like to request the OMEGA brief.">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="hero" class="stealth-stage" aria-label="OMEGA overview">
+      <canvas id="blackhole-canvas" aria-hidden="true"></canvas>
+      <div class="bh-scrim" aria-hidden="true"></div>
+
+      <div id="bh-explore-hud" class="bh-explore-hud" hidden aria-label="Interactive black hole 360 explorer">
+        <div class="bh-hud-top">
+          <div class="bh-telemetry">
+            <span class="bh-telemetry-dot" aria-hidden="true"></span>
+            <span id="bh-telemetry-text" class="bh-telemetry-text">SCHWARZSCHILD DIVE · R = 6.00 R_S · DTAU/DT = 0.913</span>
+          </div>
+          <div class="bh-hud-actions">
+            <div class="bh-zoom-group" role="group" aria-label="Simulation zoom">
+              <button type="button" id="bh-zoom-out" class="bh-hud-btn" aria-label="Zoom out">-</button>
+              <span id="bh-zoom-readout" class="bh-zoom-readout">1.0x</span>
+              <button type="button" id="bh-zoom-in" class="bh-hud-btn" aria-label="Zoom in">+</button>
+            </div>
+            <button type="button" id="bh-exit-btn" class="bh-hud-btn bh-exit-btn">Exit 360° ×</button>
+          </div>
+        </div>
+
+        <div class="bh-stage-stack" aria-live="polite">
+          <div id="bh-stage-tesseract" class="bh-stage-panel">
+            <p class="bh-wall-eyebrow">4D TESSERACT · R &lt; R_S</p>
+            <h2 class="bh-wall-title">Inside the horizon, the physics we trust stops working.</h2>
+            <p class="bh-wall-sub">SCROLL TO GO DEEPER ↓</p>
+          </div>
+          <div id="bh-stage-planck" class="bh-stage-panel">
+            <p class="bh-wall-eyebrow">PLANCK CONSTANT FLOOR · &#8463; = h / 2&pi;</p>
+            <p class="bh-planck-equation">h = 6.62607015&times;10<sup>-34</sup> J&middot;s &nbsp;&middot;&nbsp; &#x2113;<sub>P</sub> = 1.616255&times;10<sup>-35</sup> m</p>
+            <h2 class="bh-wall-title">At this scale, spacetime is expected to stop being smooth.</h2>
+            <p class="bh-wall-sub">SCROLL TO GO DEEPER ↓</p>
+          </div>
+          <div id="bh-stage-internal" class="bh-stage-panel">
+            <p class="bh-wall-eyebrow">BEYOND PLANCK</p>
+            <div id="bh-internal-blank-slot" class="bh-internal-blank-slot" aria-label="Reserved blank internal workspace"></div>
+          </div>
+        </div>
+
+        <div class="bh-hud-bottom">
+          <p class="bh-hud-hint">DRAG TO ORBIT 360° · SCROLL ONLY TO DESCEND (HORIZON → TESSERACT → PLANCK) · PINCH OR +/- TO ZOOM</p>
+          <div class="bh-depth-bar">
+            <label for="bh-depth-slider" class="bh-depth-label">DEPTH</label>
+            <input id="bh-depth-slider" class="bh-depth-slider" type="range" min="0" max="100" value="0" aria-label="Event horizon plunge depth">
+            <span id="bh-stage-badge" class="bh-stage-badge">HORIZON</span>
+          </div>
+        </div>
+      </div>
+      <div class="stealth-fade" aria-hidden="true"></div>
+
+      <div class="stealth-core">
+        <div class="omega-emblem-wrap" data-emblem-parallax>
+          <img class="omega-emblem-img" src="assets/img/omega-emblem.webp" alt="OMEGA emblem" width="420" height="420" decoding="async">
+          <svg class="omega-emblem-rings" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+            <g class="omega-orbit omega-orbit-cw">
+              <circle class="omega-ring" cx="100" cy="100" r="95" />
+              <circle class="omega-arc omega-arc-outer" cx="100" cy="100" r="95" />
+            </g>
+            <g class="omega-orbit omega-orbit-ccw">
+              <circle class="omega-ring" cx="100" cy="100" r="85" />
+              <circle class="omega-arc omega-arc-inner" cx="100" cy="100" r="85" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 class="stealth-wordmark">OMEGA</h1>
+        <p class="stealth-pill"><span class="status-dot" aria-hidden="true"></span>PROVE IT, OR KILL IT.</p>
+        <p class="stealth-head">Quantum software that does more with less hardware, built toward AI-run labs for medicine and human longevity.</p>
+        <p class="stealth-line">Today our software reduces noise on live quantum chips, gets more usable results out of them, and attaches a signed record to every run. Next, we cut the qubits and energy each job needs. The long-term goal is labs where AI and quantum computers run real experiments on hard diseases, drug-resistant pathogens and ageing.</p>
+
+        <div class="stealth-actions">
+          <a class="btn primary" href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20Partnership" data-request-trigger data-request-type="Audit or Collaboration" data-request-title="Partner with OMEGA" data-request-subject="OMEGA partnership" data-request-template="Hi Pulkit, we would like to talk about working with OMEGA.">Partner with us <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="#proof">See the proof <span class="arr-down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <p class="bh-hint" aria-hidden="true">Double-click the black hole to explore in 360°</p>
+      <button type="button" class="bh-tap-btn" id="bh-explore-btn">Explore the black hole in 360° <span aria-hidden="true">↗</span></button>
+      <div class="stealth-footer" aria-label="Section links">
+        <a href="#thesis">Mission</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="#stack">Platform</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="#proof">Proof</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="/notes">Notes</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="#contact">Contact</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://pulkitsrivastava.vercel.app/" target="_blank" rel="noopener noreferrer">Founder ↗</a>
+      </div>
+    </section>
+
+    <div class="dna-zone" id="dna-zone">
+      <div class="dna-stage" aria-hidden="true">
+        <canvas id="dna-canvas"></canvas>
+        <div class="dna-scrim"></div>
+      </div>
+      <div class="dna-hud" id="dna-hud" hidden>
+        <div class="dna-hud-top">
+          <p class="dna-hud-title"><span class="status-dot" aria-hidden="true"></span>THE PLAN, STEP BY STEP</p>
+          <button type="button" class="bh-hud-btn" id="dna-exit-btn">Exit</button>
+        </div>
+        <ol class="dna-steps" aria-label="Steps of the plan">
+          <li><button type="button" class="dna-step" data-dna-step="0" aria-pressed="true"><span>01</span>Noise reduction on live chips</button></li>
+          <li><button type="button" class="dna-step" data-dna-step="1" aria-pressed="false"><span>02</span>Checked simulations and signed receipts</button></li>
+          <li><button type="button" class="dna-step" data-dna-step="2" aria-pressed="false"><span>03</span>Less hardware and energy per job</button></li>
+          <li><button type="button" class="dna-step" data-dna-step="3" aria-pressed="false"><span>04</span>AI and quantum research labs</button></li>
+          <li><button type="button" class="dna-step" data-dna-step="4" aria-pressed="false"><span>05</span>One loop, checked at every step</button></li>
+        </ol>
+        <div class="dna-panels" aria-live="polite">
+        <article class="dna-panel" data-dna-panel="0">
+          <span class="dna-panel-kicker">01 · NOW · Live on IBM</span>
+          <h3>Noise reduction on live chips</h3>
+          <p>Software that lowers errors on today&rsquo;s superconducting chips and gets more usable results out of them. Every run is scored on held-out data, so nothing is graded on the data it was tuned on.</p>
+          <p class="dna-panel-fact">On IBM&rsquo;s 156-qubit ibm_kingston (1D 21-qubit chain): error suppression 1.64 &rarr; 1.97 on the same data, echo pulses on.</p>
+        </article>
+        <article class="dna-panel" data-dna-panel="1" hidden>
+          <span class="dna-panel-kicker">02 · NOW · Built, blind-tested</span>
+          <h3>Checked simulations and signed receipts</h3>
+          <p>A stopping check that catches physics simulations that stop too early, plus a receipt engine. Every run gets a signed record that a customer, lab or regulator can verify offline.</p>
+          <p class="dna-panel-fact">Blind tests: standard rules stopped too early in 21% of runs. The check caught all of them, with 8% false alarms.</p>
+        </article>
+        <article class="dna-panel" data-dna-panel="2" hidden>
+          <span class="dna-panel-kicker">03 · YEARS 1 TO 3 · Research</span>
+          <h3>Less hardware and energy per job</h3>
+          <p>Standard qubit designs need many physical qubits and gates for each useful one, and all of that costs energy. We are working on higher-dimensional encodings and protection against slow drift, compared with standard designs on equal resources.</p>
+          <p class="dna-panel-fact">Goal: the same useful job on far fewer qubits, gates and watts.</p>
+        </article>
+        <article class="dna-panel" data-dna-panel="3" hidden>
+          <span class="dna-panel-kicker">04 · YEARS 3 TO 5 · Long-term goal</span>
+          <h3>AI and quantum research labs</h3>
+          <p>Use that cheaper, checked compute so AI and quantum systems can run biological and molecular research around the clock: proposing hypotheses, simulating molecules, and checking every result before it is used.</p>
+          <p class="dna-panel-fact">Targets: complex diseases, drug-resistant pathogens and the biology of ageing.</p>
+        </article>
+        <article class="dna-panel" data-dna-panel="4" hidden>
+          <span class="dna-panel-kicker">05 · HOW IT FITS · The plan</span>
+          <h3>One loop, checked at every step</h3>
+          <p>AI proposes an experiment. Quantum hardware simulates the molecules involved. OMEGA checks the run and signs the result. Only checked results go to the lab and back into the AI. Each turn of the loop leaves a receipt.</p>
+          <p class="dna-panel-fact">This is the design we are building toward. It is not a running system yet.</p>
+        </article>
+        </div>
+        <div class="dna-hud-nav">
+          <button type="button" class="bh-hud-btn" id="dna-prev">&larr; Back</button>
+          <span class="dna-count" id="dna-count">1 / 5</span>
+          <button type="button" class="bh-hud-btn" id="dna-next">Next &rarr;</button>
+        </div>
+        <p class="dna-hud-hint">Drag to turn the helix. Scroll or use the arrow keys to move between steps. Esc to exit.</p>
+      </div>
+
+    <section class="sec" id="business">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">WHY IT MATTERS</span>
+          <h2 class="reveal d1">Why this is a business</h2>
+        </div>
+
+        <div class="stack reveal">
+          <div class="stack-row">
+            <span class="stack-num">01</span>
+            <div><h3>The gap</h3></div>
+            <div>
+              <p>Billions are going into quantum hardware so it can simulate molecules and materials that classical computers can&rsquo;t. Today those machines give noisy results, need many physical qubits for every useful one, and the people checking the output are mostly the vendors selling the chips. No independent company owns that check.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">02</span>
+            <div><h3>Who pays first</h3></div>
+            <div>
+              <p>Teams running quantum hardware or heavy physics simulations. They pay for audits and noise-reduction software that work on the machines they already use. We are looking for our first pilot customers now.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">03</span>
+            <div><h3>Why a chip maker won&rsquo;t build it</h3></div>
+            <div>
+              <p>A vendor tunes for its own hardware and has a stake in its own numbers. OMEGA is independent of any vendor: we test on IBM hardware and Google&rsquo;s public data, and every run comes with a signed record anyone can check offline.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">04</span>
+            <div><h3>Why it can grow fast</h3></div>
+            <div>
+              <p>It is cloud software. We don&rsquo;t build hardware or wait on government tenders, so we can sell to R&amp;D teams anywhere from the first day.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="thesis">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="thesis-copy reveal d1">
+            <span class="eyebrow">MISSION</span>
+            <h2>Why OMEGA exists</h2>
+            <p class="about-lead">Medicine, biology and chip design all depend on accurate simulations of molecules. Classical computers struggle with the large ones, and the biggest runs use a lot of energy. Quantum computers should help, but today they are noisy and need many physical qubits for every useful one.</p>
+            <p class="about-lead">We saw this on IBM&rsquo;s 156-qubit ibm_kingston chip. When we turned on Pauli twirling, a standard option for reducing noise, the error rate we measured went from 6% to 13%, and the job finished with no warning. In blind tests of open-system physics simulations, the usual convergence rule stopped too early in 21% of runs, and those results looked normal too.</p>
+            <p class="about-lead">Medical research can&rsquo;t rest on results like that. OMEGA works on the base layer first: reliable results from fewer qubits and less energy, with a check on every output. With that in place, AI and quantum systems can run research labs that study hard diseases, drug-resistant pathogens and how to extend healthy human life.</p>
+            <div class="mission-actions">
+              <a class="text-action" href="#live-lab" data-focus-lab>Try the live simulator <span class="arr-inline" aria-hidden="true">→</span></a>
+              <button type="button" class="text-action dna-open" id="dna-open">See the plan on the helix <span class="arr-inline" aria-hidden="true">↗</span></button>
+            </div>
+            <p class="dna-hint" aria-hidden="true">Or double-click the helix behind this text.</p>
+          </div>
+
+          <div class="lab reveal d2" id="live-lab" data-lab tabindex="-1">
+            <div class="lab-top">
+              <span class="lab-badge"><span class="status-dot" aria-hidden="true"></span>LIVE CAVITY SIMULATOR</span>
+              <span>EXACT MODEL</span>
+            </div>
+            <h3>Exact result vs. the standard approximation</h3>
+            <canvas role="img" aria-label="Excited-state population over time: exact solution compared with the standard memoryless model"></canvas>
+            <div class="legend">
+              <span><i class="swatch-exact" aria-hidden="true"></i>Exact dynamics</span>
+              <span><i class="swatch-approx" aria-hidden="true"></i>Memoryless approximation</span>
+            </div>
+            <div class="ctrls">
+              <div class="ctrl">
+                <label for="lab-g">Coupling strength g <output id="lab-g-out" for="lab-g"></output></label>
+                <input id="lab-g" type="range" min="0.05" max="1.5" step="0.01" value="0.25">
+              </div>
+              <div class="ctrl">
+                <label for="lab-tau">Environment memory time &tau; <output id="lab-tau-out" for="lab-tau"></output></label>
+                <input id="lab-tau" type="range" min="0.1" max="6" step="0.05" value="0.8">
+              </div>
+            </div>
+            <div class="verdict" aria-live="polite"><i class="dot" aria-hidden="true"></i><span></span></div>
+            <div class="presets" aria-label="Presets">
+              <button type="button" data-g="0.2" data-tau="0.3" aria-pressed="false">Short memory</button>
+              <button type="button" data-g="0.25" data-tau="0.8" aria-pressed="true">Moderate</button>
+              <button type="button" data-g="0.6" data-tau="4" aria-pressed="false">Long memory</button>
+            </div>
+            <p class="lab-note">Move the sliders. The solid line is the exact physics and the dashed line is the standard shortcut. The gap between them is error the standard model does not report, and anything built on that result inherits it. Model: Garraway (1997).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="stack">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">PLATFORM</span>
+          <h2 class="reveal d1">What OMEGA is building</h2>
+        </div>
+
+        <div class="stack reveal">
+          <div class="stack-row">
+            <span class="stack-num">01</span>
+            <div>
+              <h3>Noise reduction on live chips</h3>
+              <span class="stack-tag live">Live on IBM</span>
+            </div>
+            <div>
+              <p>Software that lowers errors on today&rsquo;s superconducting chips and gets more usable results out of them. Every run is scored on held-out data, so nothing is graded on the data it was tuned on.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">02</span>
+            <div>
+              <h3>Checked simulations and signed receipts</h3>
+              <span class="stack-tag live">Built, blind-tested</span>
+            </div>
+            <div>
+              <p>A stopping check that catches physics simulations that stop too early, plus a receipt engine. Every run gets a signed record that a customer, lab or regulator can verify offline.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">03</span>
+            <div>
+              <h3>Less hardware and energy per job</h3>
+              <span class="stack-tag">Research</span>
+            </div>
+            <div>
+              <p>Standard qubit designs need many physical qubits and gates for each useful one, and all of that costs energy. We are working on higher-dimensional encodings and protection against slow drift, compared with standard designs on equal resources.</p>
+            </div>
+          </div>
+          <div class="stack-row">
+            <span class="stack-num">04</span>
+            <div>
+              <h3>AI and quantum research labs</h3>
+              <span class="stack-tag">Long-term goal</span>
+            </div>
+            <div>
+              <p>Use that cheaper, checked compute so AI and quantum systems can run biological and molecular research around the clock: proposing hypotheses, simulating molecules, and checking every result before it is used.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="sec" id="proof">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">PROOF</span>
+          <h2 class="reveal d1">Results on real chips and public data</h2>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="card reveal">
+            <span class="card-kicker">IBM HARDWARE</span>
+            <h3>156-qubit ibm_kingston chip</h3>
+            <p>Hundreds of thousands of shots, each run scored on a held-out half. On a 21-qubit line with echo pulses on, OMEGA raised the error suppression factor from <span class="metric">1.64</span> to <span class="metric">1.97</span> on the same data. Turning on Pauli twirling raised the measured error rate from <span class="metric">6%</span> to <span class="metric">13%</span>. On the chip&rsquo;s 2D layout, errors are not suppressed yet.</p>
+          </article>
+          <article class="card reveal d1">
+            <span class="card-kicker">SIMULATION</span>
+            <h3>Open-system physics</h3>
+            <p>In blind tests, standard convergence rules stopped too early in <span class="metric">21%</span> of runs. OMEGA&rsquo;s stopping check caught all of them: <span class="metric">0</span> missed, <span class="metric">8%</span> false alarms.</p>
+          </article>
+          <article class="card reveal d2">
+            <span class="card-kicker">PUBLIC DATA</span>
+            <h3>Google 72-qubit dataset</h3>
+            <p>We re-analysed all <span class="metric">4,641</span> public experiments in Google&rsquo;s 72-qubit dataset. Most of the excess crosstalk comes from a few qubit pairs, and the same pattern appears on a second chip. The checksummed report is available on request and will be published after our final cluster check.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="standing">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">ROADMAP</span>
+          <h2 class="reveal d1">From today&rsquo;s chips to AI-run labs</h2>
+        </div>
+
+        <div class="roadmap roadmap-3">
+          <article class="card reveal">
+            <span class="card-kicker">NOW</span>
+            <h3>Software and audits</h3>
+            <p>Noise reduction, resource optimisation and audits for teams running quantum hardware or heavy physics simulations. Every run comes with an offline receipt.</p>
+          </article>
+          <article class="card reveal d1">
+            <span class="card-kicker">YEARS 1 TO 3</span>
+            <h3>Less hardware per job</h3>
+            <p>Higher-dimensional encodings and error-correction software that cut the qubits, gates and energy each useful job needs.</p>
+          </article>
+          <article class="card reveal d2">
+            <span class="card-kicker">YEARS 3 TO 5</span>
+            <h3>AI and quantum labs</h3>
+            <p>Putting that compute to work in labs where AI and quantum systems run molecular and biological experiments on complex diseases, drug-resistant pathogens and human ageing.</p>
+          </article>
+        </div>
+        <p class="standing-note reveal">We are taking on a few pilots and opening our results to independent replication. To discuss either, <a href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20replication%20or%20pilot">email me</a>. There is more detail in <a href="/notes/where-we-stand">this note</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec" id="notes">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="eyebrow reveal">NOTES</span>
+          <h2 class="reveal d1">Longer write-ups</h2>
+        </div>
+        <div class="note-grid">
+          <a class="note-card reveal" href="/notes/what-we-built">
+            <span class="note-meta">The stack · 6 min read</span>
+            <h3>How OMEGA works end to end</h3>
+            <p>The four layers, how they connect, and the hardware results behind them.</p>
+            <span class="read">Read <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="note-card reveal d1" href="/notes/where-we-stand">
+            <span class="note-meta">Status · 5 min read</span>
+            <h3>Where OMEGA stands, December 2026</h3>
+            <p>What we have shown on real chips, what the market is funding, and what we are building next.</p>
+            <span class="read">Read <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <span class="eyebrow">CONTACT</span>
+          <h2>Work with OMEGA</h2>
+          <p class="contact-copy">I&rsquo;m Pulkit Kr Srivastava, the founder of OMEGA, based in Hyderabad. I&rsquo;m looking to partner with quantum hardware teams, simulation labs, biotech R&amp;D groups and early-stage deep-tech investors. A short email is the best way to start.</p>
+          <div class="actions">
+            <a class="btn primary" href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%201-Page%20Brief" data-request-trigger data-request-type="Executive Brief" data-request-title="Request the 1-page brief" data-request-subject="OMEGA 1-Page Brief" data-request-template="Hi Pulkit, please share the 1-page OMEGA brief.">Request the 1-page brief <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20QuTiP%20Verification%20Kit" data-request-trigger data-request-type="QuTiP Verification Kit" data-request-title="Request the QuTiP verification kit" data-request-subject="OMEGA QuTiP Verification Kit" data-request-template="Hi Pulkit, I would like to review the standalone OMEGA QuTiP verification kit and benchmark scripts.">Request the verification kit <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="https://pulkitsrivastava.vercel.app/" target="_blank" rel="noopener noreferrer">About me <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap footer-row">
+      <p class="footer-brand">OMEGA · Hyderabad, India · <a href="mailto:pulkitsrivastavae@gmail.com?subject=OMEGA%20Brief" data-request-trigger data-request-type="Executive Brief" data-request-title="Request a brief" data-request-subject="OMEGA 1-Page Brief" data-request-template="Hi Pulkit, I would like to connect regarding OMEGA.">pulkitsrivastavae@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <dialog id="request-dialog" class="req-dialog" aria-labelledby="req-dialog-title">
+    <div class="req-card">
+      <div class="req-head">
+        <div>
+          <p id="req-eyebrow" class="eyebrow"><span class="status-dot" aria-hidden="true"></span>DIRECT REQUEST · PULKITSRIVASTAVAE@GMAIL.COM</p>
+          <h2 id="req-dialog-title" class="req-title">Request a brief</h2>
+        </div>
+        <button type="button" id="req-close-btn" class="req-close" aria-label="Close request dialog">×</button>
+      </div>
+
+      <form id="req-form" class="req-form" novalidate>
+        <div class="req-field">
+          <span id="req-type-label" class="req-label">Request Type</span>
+          <div class="req-types" role="radiogroup" aria-labelledby="req-type-label">
+            <button type="button" class="req-type-btn" data-req-choice="Executive Brief" role="radio" aria-checked="true">Executive Brief</button>
+            <button type="button" class="req-type-btn" data-req-choice="QuTiP Verification Kit" role="radio" aria-checked="false">QuTiP Verification Kit</button>
+            <button type="button" class="req-type-btn" data-req-choice="Audit or Collaboration" role="radio" aria-checked="false">Audit / Collaboration</button>
+          </div>
+        </div>
+
+        <div class="req-row">
+          <div class="req-field">
+            <label for="req-name" class="req-label">Your Name *</label>
+            <input id="req-name" name="name" type="text" class="req-input" autocomplete="name" placeholder="Full name" required>
+          </div>
+          <div class="req-field">
+            <label for="req-email" class="req-label">Work Email *</label>
+            <input id="req-email" name="email" type="email" class="req-input" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+
+        <div class="req-row">
+          <div class="req-field">
+            <label for="req-org" class="req-label">Organisation / Role</label>
+            <input id="req-org" name="organisation" type="text" class="req-input" autocomplete="organization" placeholder="Company, lab, or fund (optional)">
+          </div>
+          <div class="req-field">
+            <label for="req-subject" class="req-label">Subject *</label>
+            <input id="req-subject" name="subject" type="text" class="req-input" required>
+          </div>
+        </div>
+
+        <div class="req-field">
+          <label for="req-message" class="req-label">Context / Message *</label>
+          <textarea id="req-message" name="message" rows="4" class="req-input req-textarea" required></textarea>
+        </div>
+
+        <p id="req-feedback" class="req-feedback" role="status" aria-live="polite"></p>
+
+        <div class="req-actions">
+          <button type="submit" id="req-primary-btn" class="btn primary">Open in Gmail <span class="arr" aria-hidden="true">↗</span></button>
+          <button type="button" id="req-gmail-btn" class="btn ghost" hidden>Open in Gmail <span class="arr" aria-hidden="true">↗</span></button>
+          <button type="button" id="req-mailto-btn" class="btn ghost">Open Mail App</button>
+          <button type="button" id="req-copy-btn" class="btn ghost">Copy Draft</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="assets/omega-config.js"></script>
+  <script src="assets/omega.js"></script>
+  <script type="module" src="assets/blackhole-omega.js"></script>
+  <script type="module" src="assets/dna-omega.js"></script>
+</body>
+</html>
