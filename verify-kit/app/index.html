@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEOM error bounds: check them yourself</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <h1>HEOM error bounds: check them yourself</h1>
+      <p class="sub">A truncated HEOM run gives a number. Our method gives a bound <b>B</b> on how wrong that number is. This app lets you test B against the truth, on our recorded runs or recomputed on your own computer.</p>
+    </div>
+    <div class="mode" role="group" aria-label="Mode">
+      <button id="mode-replay" class="seg on" aria-pressed="true" data-testid="mode-replay">Replay<small>recorded results, instant</small></button>
+      <button id="mode-live" class="seg" aria-pressed="false" data-testid="mode-live">Live<small>recompute here with QuTiP</small></button>
+    </div>
+  </div>
+  <div class="wrap"><p id="env" class="env" data-testid="env">Checking for a live engine…</p></div>
+  <nav class="wrap tabs" role="tablist">
+    <button role="tab" data-tab="overview" class="tab on" aria-selected="true">1 · Results</button>
+    <button role="tab" data-tab="cases" class="tab" aria-selected="false">2 · Check cases</button>
+    <button role="tab" data-tab="own" class="tab" aria-selected="false">3 · Your own system</button>
+    <button role="tab" data-tab="integrity" class="tab" aria-selected="false">4 · Tamper test</button>
+    <button role="tab" data-tab="scope" class="tab" aria-selected="false">5 · Scope and limits</button>
+  </nav>
+</header>
+
+<main class="wrap">
+<section id="tab-overview" class="panel on" role="tabpanel">
+  <div class="tiles" id="tiles" data-testid="tiles"></div>
+  <p class="note" id="snapshot"></p>
+  <div class="card">
+    <div class="card-h">
+      <h2>Bound versus true error, every recorded instance</h2>
+      <div class="legend"><span><i class="dot ok"></i>valid and useful (B ≤ 10× true)</span><span><i class="dot loose"></i>valid but loose</span><span><i class="dot bad"></i>violation (B below the truth)</span></div>
+    </div>
+    <div id="chart" class="chart" data-testid="chart"></div>
+    <p class="note">Each dot is one pre-registered instance: x is the true error (from a deep QuTiP reference), y is our bound. A dot on or above the solid line is a valid bound; below it would be a violation. Between the solid and dashed lines the bound is within 10× of the truth. Click a dot to open that case.</p>
+  </div>
+  <div class="card">
+    <h2>Why it matters: the usual check fails</h2>
+    <p>The common practice is to deepen the hierarchy until the answer stops changing. On these same systems that rule stopped while the true error was still above the tolerance in <b id="fooled-n">…</b> recorded events, up to <b id="fooled-worst">…</b>× the tolerance. The bound flags every one of them. Tab 3 lets you try this on a system you choose.</p>
+  </div>
+</section>
+
+<section id="tab-cases" class="panel" role="tabpanel">
+  <div class="toolbar">
+    <label>Set <select id="f-suite" data-testid="f-suite"><option value="NAIVE2">NAIVE2: recorded truth</option><option value="STRESS4">STRESS4: bound only, truth computed by you</option><option value="all">All</option></select></label>
+    <label>Bath <select id="f-bath"><option value="">Any</option><option>DL</option><option>BO</option></select></label>
+    <label>Status <select id="f-status"><option value="">Any</option><option value="useful">Useful</option><option value="loose">Loose</option><option value="violation">Violation</option></select></label>
+    <label class="grow">Search <input id="f-q" type="search" placeholder="case id, e.g. N2-9"></label>
+  </div>
+  <div class="toolbar">
+    <button id="pick-fast" class="btn" data-testid="pick-fast">Select the 5 fastest</button>
+    <button id="pick-none" class="btn ghost">Clear selection</button>
+    <label>Reference depths <select id="ladder" data-testid="ladder"><option value="quick">Quick (10, 14)</option><option value="standard" selected>Standard (16, 20)</option><option value="full">Full (16, 20, 24)</option></select></label>
+    <span class="grow"></span>
+    <span id="sel-info" class="muted" data-testid="sel-info">0 selected</span>
+    <button id="run" class="btn primary" data-testid="run">Check selected</button>
+    <button id="cancel" class="btn ghost" hidden>Cancel</button>
+  </div>
+  <div id="run-banner" class="banner" hidden data-testid="run-banner"></div>
+  <div class="tablewrap"><table id="table" data-testid="table">
+    <thead><tr><th><input type="checkbox" id="sel-all" aria-label="Select all shown"></th><th>Case</th><th>Bath</th><th>Obs</th><th>t</th><th>N</th><th class="num">Bound B</th><th class="num">True error (record)</th><th class="num">B / true</th><th>Status</th><th>Your check</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <details class="card log"><summary>Run log</summary><pre id="log" data-testid="log"></pre></details>
+</section>
+
+<section id="tab-own" class="panel" role="tabpanel">
+  <div class="card">
+    <h2>Try the "deepen until stable" rule on a system you choose</h2>
+    <p class="muted">Pick any spin-boson system in the kit's range. The app runs QuTiP at depths 1 to D on your computer, computes a deep reference, and shows where the usual stopping rules stop and how wrong they are there. Needs Live mode. The bound B itself comes from our withheld method: to test it blind, send these parameters through the challenge in CHALLENGE.md.</p>
+    <p class="banner">Complex or weakly damped baths may take 5-15+ minutes.</p>
+    <form id="own-form" class="grid-form" data-testid="own-form">
+      <label>Bath<select name="kind"><option value="BO">BO (underdamped)</option><option value="DL">DL (Drude–Lorentz)</option></select></label>
+      <label>Coupling λ <input name="lam" type="number" step="0.01" min="0.5" max="3" value="2"></label>
+      <label>Width γ <input name="gamma" type="number" step="0.01" min="0.1" max="2" value="0.4"></label>
+      <label>Temperature T <input name="T" type="number" step="0.01" min="0.1" max="2" value="0.5"></label>
+      <label>Bias ε <input name="eps" type="number" step="0.01" min="0" max="1" value="0.5"></label>
+      <label>Tunnelling Δ <input name="Delta" type="number" step="0.01" min="0.5" max="1.5" value="1"></label>
+      <label>Observable<select name="obs"><option value="sz">σz</option><option value="sx">σx</option></select></label>
+      <label>Time t <input name="t" type="number" step="0.5" min="0.5" max="10" value="5"></label>
+      <label>Deepest D <input name="Dmax" type="number" step="1" min="2" max="12" value="8"></label>
+      <label>Tolerance <select name="tol"><option value="0.01">1e-2</option><option value="0.001" selected>1e-3</option><option value="0.0001">1e-4</option></select></label>
+      <button class="btn primary" type="submit" data-testid="own-run">Run on this computer</button>
+    </form>
+  </div>
+  <div id="own-out" class="card" hidden data-testid="own-out"></div>
+</section>
+
+<section id="tab-integrity" class="panel" role="tabpanel">
+  <div class="card">
+    <h2>Fingerprint of the data you are looking at</h2>
+    <p>SHA-256 of the case file loaded in this app. Compare it with the fingerprint the authors sent you separately (and with SHA256SUMS.txt). If one character of the data changes, this changes completely.</p>
+    <p class="hash" id="hash-now" data-testid="hash-now">computing…</p>
+    <p><b>Compare against the published hash on omega-quantum-research.vercel.app or the verification brief.</b> A fingerprint stored inside this folder could be changed along with the data, so only a copy published elsewhere proves nothing was altered.</p>
+    <p id="hash-state" data-testid="hash-state"></p>
+  </div>
+  <div class="card">
+    <h2>Tamper test</h2>
+    <p>Pretend someone quietly lowered one of our bounds to make it look tighter. Press the button: the app edits the data in memory only, then re-checks the fingerprint and the bound against the recorded truth.</p>
+    <div class="toolbar"><button id="tamper" class="btn danger" data-testid="tamper">Lower one bound by 60%</button><button id="untamper" class="btn ghost" data-testid="untamper">Undo</button></div>
+    <p id="tamper-out" data-testid="tamper-out"></p>
+  </div>
+</section>
+
+<section id="tab-scope" class="panel" role="tabpanel">
+  <div class="card prose" id="scope"></div>
+</section>
+</main>
+
+<dialog id="detail" data-testid="detail"><form method="dialog"><div id="detail-body"></div><button class="btn">Close</button></form></dialog>
+<footer class="wrap foot">Kit v2 · built 2026-12-09 · everything here runs on your computer; nothing is sent anywhere.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

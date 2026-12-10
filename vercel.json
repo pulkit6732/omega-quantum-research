@@ -3,19 +3,81 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/research", "destination": "/", "permanent": false },
-    { "source": "/research.html", "destination": "/", "permanent": false },
-    { "source": "/about", "destination": "/", "permanent": false },
-    { "source": "/about.html", "destination": "/", "permanent": false },
-    { "source": "/pathway", "destination": "/", "permanent": false },
-    { "source": "/pathway.html", "destination": "/", "permanent": false },
-    { "source": "/collaborate", "destination": "/", "permanent": false },
-    { "source": "/collaborate.html", "destination": "/", "permanent": false },
-    { "source": "/partners", "destination": "/", "permanent": false },
-    { "source": "/partners.html", "destination": "/", "permanent": false },
-    { "source": "/funding", "destination": "/", "permanent": false },
-    { "source": "/funding.html", "destination": "/", "permanent": false },
-    { "source": "/resources", "destination": "/", "permanent": false },
-    { "source": "/resources.html", "destination": "/", "permanent": false }
+    {
+      "source": "/research",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/research.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pathway",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pathway.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/collaborate",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/collaborate.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/partners",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/partners.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/funding",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/funding.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/resources",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/verify-kit/:f(styles.css|app.js|data.js)",
+      "destination": "/verify-kit/app/:f"
+    }
   ]
 }
